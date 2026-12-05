@@ -783,7 +783,7 @@ def build_setup(car, track, profile, drivetrain, tire, style, cl, pp_limit, weat
         "tires": tire["name_fr"],
         "sheet": sheet,
         "gearing": g,
-        "transmission": f"Étalonnage auto {g['max_speed']} km/h · pont {g['final_drive']:.3f}",
+        "transmission": f"Vmax {g['max_speed']} km/h · pont {g['final_drive']:.3f}",
         "final_drive": f"{g['final_drive']:.3f}",
         "ecu": f"{n['ecu']} %",
         "ballast": f"{n['ballast_kg']} kg",

@@ -532,11 +532,7 @@ def build_sheet(car, track, profile, drivetrain, tire, style, symptoms, pilot, c
     n["vmax"] = _i(n.get("vmax", 270), 120, 450)
 
     # Gearing : Vmax feuille prioritaire
-    g = build_gearing(track, profile, style, symptoms)
-    g = deepcopy(g)
-    g["max_speed"] = n["vmax"]
-    if bumpy:
-        g["max_speed"] = max(g["max_speed"], n["vmax"])
+    g = deepcopy(build_gearing(track, profile, style, symptoms, vmax=n["vmax"]))
 
     def toe_f(v):
         side = "OUT" if v >= 0 else "IN"
@@ -606,9 +602,9 @@ def build_sheet(car, track, profile, drivetrain, tire, style, symptoms, pilot, c
             "title": "TRANSMISSION",
             "kind": "single",
             "rows": [
-                {"label": "Étalonnage auto · Vmax", "value": f"{g['max_speed']} km/h"},
-                {"label": "Pont", "value": f"{g['final_drive']:.3f}"},
-            ] + [{"label": f"{r['gear']}e", "value": f"{r['ratio']:.3f}"} for r in g["ratios"]],
+                {"label": "Vitesse max (dernier rapport au rupteur)", "value": f"{g['max_speed']} km/h"},
+                {"label": "Pont (point de départ, à caler en jeu)", "value": f"{g['final_drive']:.3f}"},
+            ] + [{"label": f"{r['gear']}e", "value": f"{r['ratio']:.3f} / {r['speed']} km/h"} for r in g["ratios"]],
         },
         {
             "title": "FREINS",
