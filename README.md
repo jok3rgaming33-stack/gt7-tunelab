@@ -60,10 +60,11 @@ La traction (FF/FR/MR/RR/4WD) est **déduite du nom** + table d’exceptions. Tu
 
 La feuille de réglages reprend la présentation GT7 (AV / AR, crans exacts). L’interface est prévue PC et mobile (modales plein écran, boutons 44 px, feuille lisible au pouce).
 
-## Couverture (patch 1.71 — août 2026)
+## Couverture (patch 1.72 — Spec IV partie 1, oct. 2026)
 
-- **584 voitures** (gt7info) : Caterham Seven Superlight R500, IONIQ 6 N, Chaser Tourer V, Mark II Tourer V inclus.
-- **228 swaps** : base gt7info + 10 combinaisons officielles 1.71. Des swaps 1.62–1.70 peuvent encore manquer (ranking / coûts moteur améliorés ; pas d’invention de paires non vérifiées).
+- **590 voitures** (gt7info) : nouveautés 1.72 incluses (Citroën 2 CV, Ferrari F355, Honda Step WGN, Civic Si Group A, RX-VISION GT3 EVO, Xiaomi VGT).
+- **294 swaps** : toutes les combinaisons connues jusqu’à la 1.72 (gt7info jusqu’à la 1.63, compendium GTPlanet pour 1.64 → 1.71, notes de patch pour les 12 swaps 1.72).
+- **Sportsland SUGO** ajouté (tracé principal ; données réelles, à confirmer avec la fiche officielle GT7).
 - Miniatures : gtplus.app (repli sur initiales si l’image n’existe pas).
 
 ## Limites honnêtes

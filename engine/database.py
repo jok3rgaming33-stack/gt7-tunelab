@@ -181,6 +181,16 @@ DRIVETRAIN_OVERRIDE = {
     3561: "4WD",
     3610: "4WD",
     3602: "4WD",  # Yangwang U9
+    # Patch 1.72 (Spec IV partie 1)
+    3653: "FF",   # 2 CV 6 Charleston
+    3654: "MR",   # F355 Berlinetta
+    3655: "FF",   # Step WGN Spada
+    3656: "4WD",  # Xiaomi VGT (électrique multi-moteurs, supposé AWD)
+    # RX-VISION : moteur rotatif avant, propulsion (la regex MR se trompait)
+    3495: "FR",
+    3419: "FR",
+    3503: "FR",
+    3609: "FR",
     51: "FF",     # FTO
     37: "FF",
     204: "FF",
@@ -881,9 +891,9 @@ class Database:
             "coverage": {
                 "cars": len(self.cars),
                 "swaps": swap_count,
-                "patch": "1.71 (août 2026)",
-                "cars_note": "Liste gt7info + overrides data/car_overrides.csv (drivetrain / PP indicatif / N-class). Les 4 voitures 1.71 sont présentes.",
-                "swaps_note": "Swaps gt7info + 10 combinaisons officielles 1.71. Des swaps ajoutés entre 1.62 et 1.70 peuvent encore manquer — ranking / coûts améliorés côté moteur.",
+                "patch": "1.72 (Spec IV partie 1, oct. 2026)",
+                "cars_note": "Liste gt7info à jour de la 1.72 + overrides data/car_overrides.csv (drivetrain / PP indicatif / N-class) : 2CV, F355, Step WGN, Civic Si Group A, RX-VISION GT3 EVO et Xiaomi VGT inclus.",
+                "swaps_note": "Toutes les combinaisons connues jusqu'à la 1.72 (gt7info + compendium GTPlanet + notes de patch).",
             },
         }
 

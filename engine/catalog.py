@@ -587,13 +587,14 @@ def price_for(part, car):
 
 
 # Prix d'achat GT Auto connus (moteur → Cr). Plus le motif est long, plus il gagne.
-# Sources : notes officielles 1.71, Traxion 1.67/1.69, autoevolution.
+# Sources : notes officielles 1.71, Traxion Spec III/1.67/1.69, autoevolution.
 _SWAP_COSTS = [
     ("s70/3-f1gtr", 10100000),
     ("s70/3", 10100000),
     ("v12-xjr-9", 1600000),
     ("8.0-wr16", 1500000),
     ("rs4", 1100000),
+    ("v8-f3500-b", 600000),
     ("m158-amg-huayra", 775000),
     ("huayra", 775000),
     ("hr-414e", 500000),
