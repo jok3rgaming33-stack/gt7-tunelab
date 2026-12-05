@@ -57,11 +57,22 @@ async function loadMeta() {
   }
   fillSelect($("weather"), meta.weather, "id", "label", "dry");
   const tires = $("tires");
-  meta.tires.forEach((t) => {
-    const o = document.createElement("option");
-    o.value = t.id;
-    o.textContent = `${t.id} — ${t.name_fr}`;
-    tires.appendChild(o);
+  const tireGroups = [
+    ["Confort", (t) => t.id.startsWith("C")],
+    ["Sports", (t) => t.id.startsWith("S") && t.id !== "SNOW"],
+    ["Racing", (t) => t.id.startsWith("R")],
+    ["Pluie, terre et neige", (t) => ["IM", "W", "D", "SNOW"].includes(t.id)],
+  ];
+  tireGroups.forEach(([label, test]) => {
+    const group = document.createElement("optgroup");
+    group.label = label;
+    meta.tires.filter(test).forEach((t) => {
+      const o = document.createElement("option");
+      o.value = t.id;
+      o.textContent = `${t.name_fr} (${t.id})`;
+      group.appendChild(o);
+    });
+    if (group.children.length) tires.appendChild(group);
   });
   fillChips($("catChips"), meta.categories);
   fillChips($("typeChips"), meta.car_types);

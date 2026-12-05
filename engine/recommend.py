@@ -28,7 +28,10 @@ def pick_tires(profile, weather, tire_restriction, collector_level, has_ultimate
     """Retourne le compound à monter + justification."""
     if tire_restriction:
         t = _tire_by_code(tire_restriction)
-        return t, f"Imposé par le règlement : {t['name_fr']}."
+        why = f"Choisi par toi : {t['name_fr']}."
+        if t["id"].startswith("R") and collector_level < 6:
+            why += " Attention : les pneus Racing ne sont en vente qu'à partir du rang 6."
+        return t, why
 
     surface = profile["surface"]
     if surface == "dirt":
